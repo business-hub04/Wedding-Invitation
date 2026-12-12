@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amara & Liam — Digital Wedding Invitation</title>
+  <meta property="og:title" content="Amara & Liam — You're Invited" />
+  <meta property="og:description" content="Tap the wax seal to open our wedding invitation, hear our song, and claim your table pass." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hidden Audio Player (Fades in when wax seal is clicked) -->
+  <audio id="weddingAudio" preload="auto" loop></audio>
+
+  <!-- Floating Music Control Pill -->
+  <button id="musicToggleBtn" class="music-pill hidden" aria-label="Toggle wedding music">
+    <span class="eq-bars" id="eqBars">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="musicLabel">Playing Our Song</span>
+  </button>
+
+  <!-- 1. CLOSED ENVELOPE LANDING GATE -->
+  <section id="envelopeGate" class="envelope-gate">
+    <div class="gate-bg-photo" id="gateBgPhoto"></div>
+    <div class="gate-vignette"></div>
+
+    <div class="gate-content">
+      <p class="gate-eyebrow">YOU ARE CORDIALLY INVITED TO THE WEDDING OF</p>
+
+      <!-- Arched B&W Couple Portrait Keepsake -->
+      <div class="arch-portrait-frame">
+        <img id="gatePortraitImg" src="couple.jpeg" alt="Black and white portrait of the couple" />
+      </div>
+
+      <h1 class="gate-couple-names" id="gateCoupleNames">Amara &amp; Liam</h1>
+      <p class="gate-date" id="gateDate">14 February 2027 • Johannesburg</p>
+
+      <!-- 3D Interactive Envelope -->
+      <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Tap wax seal to open invitation">
+        <div class="envelope-body">
+          <div class="envelope-letter">
+            <span class="letter-mini-tag">Save The Date</span>
+            <strong id="letterNames">Amara &amp; Liam</strong>
+            <small>Tap to enter</small>
+          </div>
+          <div class="envelope-flap-left"></div>
+          <div class="envelope-flap-right"></div>
+          <div class="envelope-flap-bottom"></div>
+          <div class="envelope-flap-top"></div>
+
+          <!-- Baby Blue & Silver Wax Seal -->
+          <div class="wax-seal" id="waxSealBtn">
+            <span id="sealMonogram">A&amp;L</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="tap-hint">Tap the wax seal to open &amp; play our song</p>
+    </div>
+  </section>
+
+  <!-- 2. MAIN INVITATION EXPERIENCE -->
+  <main id="mainInvitation" class="main-invitation hidden">
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill-badge">WE ARE GETTING MARRIED</span>
+          <h1 class="hero-title" id="heroCoupleNames">Amara &amp; Liam</h1>
+          <p class="hero-tagline" id="heroTagline">Two hearts, one rhythm, forever to go</p>
+          <p class="hero-date" id="heroDate">14 February 2027 • Johannesburg</p>
+
+          <!-- Live Countdown -->
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="count-box"><span id="cdDays">00</span><small>Days</small></div>
+            <div class="count-box"><span id="cdHours">00</span><small>Hours</small></div>
+            <div class="count-box"><span id="cdMinutes">00</span><small>Mins</small></div>
+            <div class="count-box"><span id="cdSeconds">00</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        <div class="hero-photo-card">
+          <img id="heroPortraitImg" src="couple.jpeg" alt="Couple Monochrome Portrait" />
+          <div class="photo-caption" id="photoCaption">Forever Starts Here</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Love Story Timeline -->
+    <section class="section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">OUR JOURNEY</span>
+          <h2>The Love Story</h2>
+        </div>
+        <div class="timeline-grid" id="storyTimeline"></div>
+      </div>
+    </section>
+
+    <!-- Ceremony & Reception Details -->
+    <section class="section-black">
+      <div class="container">
+        <div class="section-header light">
+          <span class="section-kicker">WHEN &amp; WHERE</span>
+          <h2>Wedding Day Details</h2>
+        </div>
+
+        <div class="venues-grid" id="venuesGrid"></div>
+
+        <!-- Dress Code Swatches -->
+        <div class="dress-code-card">
+          <div>
+            <span class="section-kicker">ATTIRE</span>
+            <h3>Formal Elegance Palette</h3>
+            <p>We invite you to dress in timeless black, crisp white, or soft baby-blue accents.</p>
+          </div>
+          <div class="swatches-row" id="swatchesRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart +1 RSVP & Instant VIP Table Pass -->
+    <section class="section-white" id="rsvpSection">
+      <div class="container rsvp-wrapper">
+        <div class="section-header">
+          <span class="section-kicker">KINDLY RESPOND</span>
+          <h2>Reserve Your Seat</h2>
+          <p>Confirm your attendance below to generate your unique reception table pass.</p>
+        </div>
+
+        <!-- RSVP Form Card -->
+        <form id="rsvpForm" class="rsvp-card">
+          <div class="form-group">
+            <label for="guestName">Your Full Name *</label>
+            <input type="text" id="guestName" placeholder="e.g. Mbalz Creations" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guestContact">WhatsApp Number or Email</label>
+            <input type="text" id="guestContact" placeholder="e.g. 000 123 4567" />
+          </div>
+
+          <div class="form-group">
+            <label>Will you be celebrating with us? *</label>
+            <div class="radio-cards">
+              <label class="radio-option">
+                <input type="radio" name="attendance" value="solo" checked />
+                <span>Joyfully Attending (1 Seat)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="attendance" value="couple" />
+                <span>Attending as a Couple (+1)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="attendance" value="decline" />
+                <span>Regretfully Decline</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic +1 Partner Field -->
+          <div class="form-group hidden" id="partnerFieldGroup">
+            <label for="partnerName">Partner / +1 Full Name *</label>
+            <input type="text" id="partnerName" placeholder="Enter your partner's full name" />
+          </div>
+
+          <div class="form-group" id="dietaryFieldGroup">
+            <label for="dietaryNotes">Dietary Requirements (Optional)</label>
+            <input type="text" id="dietaryNotes" placeholder="e.g. Halaal, Vegetarian, Nut Allergy" />
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm RSVP &amp; Generate Table Pass</button>
+        </form>
+
+        <!-- Instant VIP Table Pass (Revealed on Submit) -->
+        <div id="vipPassCard" class="vip-pass hidden">
+          <div class="pass-top">
+            <span class="pass-badge">OFFICIAL RECEPTION PASS</span>
+            <h3 id="passCoupleTitle">Amara &amp; Liam</h3>
+          </div>
+          <div class="pass-body">
+            <div class="pass-guest-info">
+              <small>ADMITTING</small>
+              <h4 id="passGuestNames">Guest Name</h4>
+              <p id="passPartyType">Individual Guest • 1 Seat</p>
+            </div>
+            <div class="pass-table-box">
+              <small>TABLE</small>
+              <strong id="passTableNumber">01</strong>
+            </div>
+          </div>
+          <div class="pass-footer">
+            <div>
+              <small>PASS CODE</small>
+              <code id="passCodeDisplay">AL-T01-482</code>
+            </div>
+            <button type="button" id="resetRsvpBtn" class="btn-ghost">Update RSVP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple's Live Seating Tracker (Demo Management Drawer) -->
+    <footer class="couple-dashboard-section">
+      <div class="container">
+        <div class="dashboard-header">
+          <div>
+            <span class="section-kicker">COUPLE'S LIVE VIEW</span>
+            <h3>Guest List &amp; Table Tracker</h3>
+          </div>
+          <div class="stats-pills">
+            <span class="stat-chip">Confirmed Seats: <strong id="statSeats">0</strong></span>
+            <span class="stat-chip">Tables Active: <strong id="statTables">0</strong></span>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="guest-table">
+            <thead>
+              <tr>
+                <th>Guest(s)</th>
+                <th>Party</th>
+                <th>Table</th>
+                <th>Pass Code</th>
+                <th>Dietary</th>
+              </tr>
+            </thead>
+            <tbody id="guestListBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
