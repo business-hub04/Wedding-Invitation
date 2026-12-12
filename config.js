@@ -6,7 +6,7 @@ const WEDDING_CONFIG = {
   displayDate: "14 February 2027 • Johannesburg",
   tagline: "Two hearts, one rhythm, forever to go",
   coverPhoto: "couple.jpeg",
-  audioTrack: "Mafikizolo-Thandolwethu.mp3",
+  audioTrack: "Thandolwethu.mp3",
   audioStartSeconds: 0,
   fadeInDurationMs: 2000,
   targetVolume: 0.7,
